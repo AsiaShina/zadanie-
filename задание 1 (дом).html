@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Дом</title>
+<style>
+  /* --- Базовые настройки страницы --- */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; 
+    align-items: center;
+    /* Градиент неба */
+    background: linear-gradient(to bottom, #6DD5FA 0%, #FFFFFF 100%);
+    font-family: sans-serif;
+    overflow: hidden;
+  }
+
+  /* --- Контейнер дома --- */
+  .house-wrapper {
+    position: relative;
+    width: 360px; 
+    margin-bottom: -20px; 
+  }
+
+  /* --- Дымоход (Размещаем ПЕРЕД крышей, чтобы он был за ней) --- */
+  .chimney {
+    position: absolute;
+    width: 40px;
+    height: 90px;
+    background-color: #8B0000; /* Темно-красный кирпич */
+    top: 20px; 
+    right: 60px;
+    z-index: 1; 
+    box-shadow: inset -5px 0 10px rgba(0,0,0,0.3); 
+  }
+  
+  /* Декоративный ободок трубы */
+  .chimney::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 50px;
+    height: 10px;
+    background-color: #5C0000;
+    border-radius: 2px;
+  }
+
+  /* Дым из трубы */
+  .smoke {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    top: -25px;
+    left: 12px;
+    box-shadow: 
+      12px -15px 0 -2px rgba(255,255,255,0.8),
+      -5px -35px 0 -5px rgba(255,255,255,0.6),
+      15px -55px 0 -7px rgba(255,255,255,0.4);
+  }
+
+  /* --- Крыша --- */
+  .roof {
+    width: 0;
+    height: 0;
+    /* Создаем треугольник, направленный вверх */
+    border-left: 180px solid transparent;
+    border-right: 180px solid transparent;
+    border-bottom: 150px solid #A0522D; /* Цвет Sienna (коричнево-рыжий) */
+    position: relative;
+    z-index: 2; 
+    /* Добавляем легкую тень под крышу */
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+  }
+
+  /* --- Основание дома --- */
+  .base {
+    width: 300px;
+    height: 250px;
+    background-color: #F5DEB3; /* Цвет Wheat (светло-бежевый) */
+    margin: 0 auto; 
+    position: relative;
+    z-index: 2;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 24px,
+      rgba(0,0,0,0.05) 24px,
+      rgba(0,0,0,0.05) 25px
+    );
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.1);
+  }
+
+  /* --- Круглое окно --- */
+  .window {
+    width: 80px;
+    height: 80px;
+    background-color: #87CEFA; /* Светло-голубое стекло */
+    border: 8px solid #FFFFFF; /* Белая рама */
+    border-radius: 50%; /* Превращаем квадрат в круг */
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%); 
+    box-shadow: 0 0 15px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.6);
+    z-index: 3;
+  }
+
+  /* Перекладины на окне (Используем псевдоэлементы) */
+  .window::before, .window::after {
+    content: '';
+    position: absolute;
+    background-color: #FFFFFF;
+  }
+  .window::before {
+    width: 8px; height: 100%;
+    left: 50%; transform: translateX(-50%);
+  }
+  .window::after {
+    width: 100%; height: 8px;
+    top: 50%; transform: translateY(-50%);
+  }
+
+  /* --- Дверь --- */
+  .door {
+    width: 70px;
+    height: 130px;
+    background-color: #654321; /* Темно-коричневый */
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px 10px 0 0; /* Скругляем только верхние углы */
+    border: 4px solid #3E2723;
+    border-bottom: none;
+    box-shadow: inset 5px 0 10px rgba(0,0,0,0.3);
+  }
+
+  /* Дверная ручка */
+  .knob {
+    width: 12px;
+    height: 12px;
+    background-color: #FFD700; /* Золотой */
+    border-radius: 50%;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  }
+
+  /* --- Земля --- */
+  .ground {
+    width: 100vw;
+    height: 150px;
+    background: linear-gradient(to bottom, #32CD32 0%, #228B22 100%);
+    position: relative;
+    z-index: 0;
+  }
+  
+  /* Тень от дома на траве */
+  .ground::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 340px;
+    height: 20px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 50%;
+    filter: blur(5px);
+  }
+</style>
+</head>
+<body>
+
+  <div class="house-wrapper">
+    <!-- Дымоход идет первым в HTML, чтобы отрисоваться ЗА крышей (z-index: 1) -->
+    <div class="chimney">
+      <div class="smoke"></div>
+    </div>
+    
+    <!-- Крыша -->
+    <div class="roof"></div>
+    
+    <!-- Основание дома -->
+    <div class="base">
+      <!-- Окно -->
+      <div class="window"></div>
+      <!-- Дверь -->
+      <div class="door">
+        <div class="knob"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Земля -->
+  <div class="ground"></div>
+
+</body>
+</html>
